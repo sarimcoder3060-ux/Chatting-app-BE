@@ -76,4 +76,22 @@ const getUserWithId = async(req,res) => {
 }
 
 
-export {getAllController,searchUser,getUserWithId}
+const deleteUser = async (req, res, next) => {
+    try {
+    const currentUser = req.user;
+
+    // console.log(currentUser);
+    await User.findByIdAndDelete(currentUser.id)
+    
+
+        successResponse(200, true, "deleted user successfully", undefined, undefined, res)
+    } catch (error) {
+        res.status(500).json({
+      success: false,
+      message: error.message
+    });
+    }
+}
+
+
+export {getAllController,searchUser,getUserWithId,deleteUser}

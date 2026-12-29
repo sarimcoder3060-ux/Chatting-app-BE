@@ -22,8 +22,10 @@ const verifyUser = async(req,res,next) => {
         
         
         
+        
         req.user = decodedUser
-     
+        
+
         next()
 
     } catch (error) {

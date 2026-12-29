@@ -46,25 +46,25 @@ export const sendMessage = async(req,res) => {
 }
 
 
-export const getMessageWithId = async(req,res) => {
+export const getMessagesWithId = async(req,res) => {
     try {
-        const messageId = req.params.messageId
+        const chatId = req.params.chatId
         
         
         
         
-        const message = await Message.findOne({_id:messageId})
+        const messages = await Message.find({chat:chatId})
         
 
-         if(!message){
+         if(!messages){
             return res.status(400).json({
                 success: false,
-                message: "Message not found"
+                message: "Start a conversation"
               });
         }
-         
+        
 
-        successResponse(200,true,"Got chat successfulyy",message,undefined,res)
+        successResponse(200,true,"Got chat successfulyy",messages,undefined,res)
     } catch (error) {
         res.status(500).json({
       success: false,
